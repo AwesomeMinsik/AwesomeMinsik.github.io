@@ -1,0 +1,135 @@
+<!DOCTYPE html><html lang="ko-KR" dir="ltr" data-astro-cid-ju4pidww> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes"><meta name="generator" content="Astro v7.0.2"><meta name="HandheldFriendly" content="True"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="AwesomeMinsik"><meta name="format-detection" content="telephone=no,date=no,address=no,email=no,url=no"><meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)"><link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="shortcut icon" href="/favicon.ico"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><link rel="sitemap" href="/sitemap-index.xml"><link rel="alternate" type="application/rss+xml" title="AwesomeMinsik" href="https://awesomeminsik.github.io/rss.xml"><link rel="preload" href="/_astro/IBMPlexSans-VariableFont_wdth_wght.Dew2wRiQ.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/_astro/IBMPlexSans-Italic-VariableFont_wdth_wght.pQNzRgz1.woff2" as="font" type="font/woff2" crossorigin><script>
+    const theme = localStorage.theme
+    if (theme === "light" || theme === "dark")
+      document.documentElement.dataset.theme = theme
+  </script>
+    <title>대중교통 위젯을 기획하며 알아본 Android·iOS 위젯의 제약 | AwesomeMinsik</title> <meta name="description" content="위젯 하나에 여러 페이지를 넣으려다 알게 된 Android와 iOS 위젯의 차이, 위젯 갱신 제한, 위젯을 네이티브 코드로 만들어야 하는 이유를 정리했다."> <link rel="canonical" href="https://awesomeminsik.github.io/blog/mobile-widget-constraints/"> <meta property="og:title" content="대중교통 위젯을 기획하며 알아본 Android·iOS 위젯의 제약"> <meta property="og:description" content="위젯 하나에 여러 페이지를 넣으려다 알게 된 Android와 iOS 위젯의 차이, 위젯 갱신 제한, 위젯을 네이티브 코드로 만들어야 하는 이유를 정리했다."> <meta property="og:type" content="article"> <meta property="og:url" content="https://awesomeminsik.github.io/blog/mobile-widget-constraints/"> <meta property="og:site_name" content="AwesomeMinsik"> <meta property="og:locale" content="ko_KR"> <meta property="og:image" content="https://awesomeminsik.github.io/static/1200x630.png"> <meta property="og:image:alt" content="대중교통 위젯을 기획하며 알아본 Android·iOS 위젯의 제약"> <meta name="twitter:card" content="summary_large_image"> <meta name="twitter:title" content="대중교통 위젯을 기획하며 알아본 Android·iOS 위젯의 제약"> <meta name="twitter:description" content="위젯 하나에 여러 페이지를 넣으려다 알게 된 Android와 iOS 위젯의 차이, 위젯 갱신 제한, 위젯을 네이티브 코드로 만들어야 하는 이유를 정리했다."> <meta name="twitter:image" content="https://awesomeminsik.github.io/static/1200x630.png"> <meta name="twitter:image:alt" content="대중교통 위젯을 기획하며 알아본 Android·iOS 위젯의 제약"> <meta name="twitter:creator" content="AwesomeMinsik"> <meta property="article:published_time" content="2026-11-17T00:00:00.000Z"> <meta property="article:author" content="AwesomeMinsik">
+  <link rel="stylesheet" href="/_astro/_..BzPQQvqP.css"><link rel="stylesheet" href="/_astro/Layout.Dbufmzf6.css"><script type="module" src="/_astro/page.169VI7mI.js"></script></head> <body data-astro-cid-ju4pidww> <script type="module">var e=()=>{let e=document.documentElement,t=e.dataset.theme===`dark`||!e.dataset.theme&&matchMedia(`(prefers-color-scheme: dark)`).matches?`light`:`dark`;e.dataset.theme=t,localStorage.theme=t},t=document.getElementById(`theme-toggle`);t&&(t.onclick=e);</script><script type="module">var e=[...document.querySelectorAll(`[data-scroll-top]`)],t=()=>{let t=scrollY>innerHeight*.5;for(let n of e)n.toggleAttribute(`data-visible`,t)};addEventListener(`scroll`,t,{passive:!0}),t(),document.addEventListener(`click`,e=>{e.target.closest(`[data-scroll-top]`)&&window.scrollTo({top:0})});</script><script type="module" src="/_astro/TableOfContents.astro_astro_type_script_index_0_lang.BXJQX1UU.js"></script><page-grid data-astro-cid-ju4pidww="true">
+      <page-header data-astro-cid-ju4pidww="true">
+        <page-nav data-astro-cid-ju4pidww="true">
+          <aside data-bar data-astro-cid-wv7whodv> <sidebar-inner data-astro-cid-wv7whodv="true">
+    <a href="/" aria-label="AwesomeMinsik" data-astro-cid-wv7whodv> <svg width="512" height="512" viewBox="0 0 512 512" fill="none" data-astro-cid-wv7whodv="true">
+<g clip-path="url(#clip0_741_1317)">
+<path d="M512 366H72V438H512V512H0V292H440V220H0V0H512V74H72V146H512V366Z" fill="currentColor" />
+</g>
+<defs>
+<clipPath id="clip0_741_1317">
+<rect width="512" height="512" fill="white" />
+</clipPath>
+</defs>
+</svg> <span data-astro-cid-wv7whodv>AwesomeMinsik</span> </a>
+    <nav data-astro-cid-wv7whodv> <ul data-astro-cid-wv7whodv> <li data-astro-cid-wv7whodv> <a href="/blog" data-astro-cid-wv7whodv> Blog </a> <ul data-astro-cid-wv7whodv> <li data-astro-cid-wv7whodv> <a href="/blog/mobile-widget-constraints" aria-current="page" data-astro-cid-wv7whodv> 대중교통 위젯을 기획하며 알아본 Android·iOS 위젯의 제약 </a> </li> </ul> </li><li data-astro-cid-wv7whodv> <a href="/categories" data-astro-cid-wv7whodv> Categories </a>  </li><li data-astro-cid-wv7whodv> <a href="/projects" data-astro-cid-wv7whodv> Projects </a>  </li><li data-astro-cid-wv7whodv> <a href="/authors" data-astro-cid-wv7whodv> Authors </a>  </li>  </ul> </nav>
+  </sidebar-inner> <sidebar-toggle data-astro-cid-wv7whodv="true">
+    <button id="theme-toggle" data-icon-button aria-label="Toggle theme"> <light-icon><svg width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M12 7a5 5 0 1 0 0 10a5 5 0 0 0 0-10" /><path fill="currentColor" fill-rule="evenodd" d="M12 1a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V2a1 1 0 0 1 1-1M3.293 3.293a1 1 0 0 1 1.414 0l1.5 1.5a1 1 0 0 1-1.414 1.414l-1.5-1.5a1 1 0 0 1 0-1.414m17.414 0a1 1 0 0 1 0 1.414l-1.5 1.5a1 1 0 1 1-1.414-1.414l1.5-1.5a1 1 0 0 1 1.414 0M1 12a1 1 0 0 1 1-1h1a1 1 0 1 1 0 2H2a1 1 0 0 1-1-1m19 0a1 1 0 0 1 1-1h1a1 1 0 1 1 0 2h-1a1 1 0 0 1-1-1M6.207 17.793a1 1 0 0 1 0 1.414l-1.5 1.5a1 1 0 0 1-1.414-1.414l1.5-1.5a1 1 0 0 1 1.414 0m11.586 0a1 1 0 0 1 1.414 0l1.5 1.5a1 1 0 0 1-1.414 1.414l-1.5-1.5a1 1 0 0 1 0-1.414M12 20a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1" clip-rule="evenodd" /></svg></light-icon> <dark-icon><svg width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M20.958 15.325c.204-.486-.379-.9-.868-.684a7.7 7.7 0 0 1-3.101.648c-4.185 0-7.577-3.324-7.577-7.425a7.3 7.3 0 0 1 1.134-3.91c.284-.448-.057-1.068-.577-.936C5.96 4.041 3 7.613 3 11.862C3 16.909 7.175 21 12.326 21c3.9 0 7.24-2.345 8.632-5.675" /><path fill="currentColor" d="M15.611 3.103c-.53-.354-1.162.278-.809.808l.63.945a2.33 2.33 0 0 1 0 2.588l-.63.945c-.353.53.28 1.162.81.808l.944-.63a2.33 2.33 0 0 1 2.588 0l.945.63c.53.354 1.162-.278.808-.808l-.63-.945a2.33 2.33 0 0 1 0-2.588l.63-.945c.354-.53-.278-1.162-.809-.808l-.944.63a2.33 2.33 0 0 1-2.588 0z" /></svg></dark-icon> </button> 
+    <post-actions data-astro-cid-q4ja3wfd="true">
+  <a href="/blog/transit-widget-planning" data-icon-button data-dir="prev" aria-label="Previous post: 같은 공공데이터로 만드는 대중교통 위젯, 차별점은 위젯 경험에서 찾기로 했다" title="같은 공공데이터로 만드는 대중교통 위젯, 차별점은 위젯 경험에서 찾기로 했다" data-astro-cid-q4ja3wfd> <svg width="1em" height="1em" viewBox="0 0 256 256" data-astro-cid-q4ja3wfd="true"><path fill="currentColor" d="M228 128a12 12 0 0 1-12 12H69l51.52 51.51a12 12 0 0 1-17 17l-72-72a12 12 0 0 1 0-17l72-72a12 12 0 0 1 17 17L69 116h147a12 12 0 0 1 12 12" /></svg> </a>
+  <a href="/blog/transit-widget-tech-stack" data-icon-button data-dir="next" aria-label="Next post: 대중교통 위젯 앱 기술스택 정하기: Flutter를 고르고, 서버 언어는 다시 고민하게 된 이유" title="대중교통 위젯 앱 기술스택 정하기: Flutter를 고르고, 서버 언어는 다시 고민하게 된 이유" data-astro-cid-q4ja3wfd> <svg width="1em" height="1em" viewBox="0 0 256 256" data-astro-cid-q4ja3wfd="true"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01" /></svg> </a>
+  <button data-icon-button data-scroll-top aria-label="Scroll to top" data-astro-cid-p774adf7> <svg width="1em" height="1em" viewBox="0 0 256 256" data-astro-cid-p774adf7="true"><path fill="currentColor" d="M208.49 120.49a12 12 0 0 1-17 0L140 69v147a12 12 0 0 1-24 0V69l-51.51 51.49a12 12 0 0 1-17-17l72-72a12 12 0 0 1 17 0l72 72a12 12 0 0 1 0 17" /></svg> </button> 
+</post-actions>
+  </sidebar-toggle> </aside>
+        </page-nav>
+        <page-toc data-astro-cid-ju4pidww="true"><nav aria-label="Table of contents" data-astro-cid-p33bl5ka> <toc-title aria-hidden="true" data-astro-cid-p33bl5ka="true"><span data-astro-cid-p33bl5ka>대중교통 위젯을 기획하며 알아본 Android·iOS 위젯의 제약</span></toc-title> <label data-bar data-astro-cid-p33bl5ka> <input type="checkbox" aria-label="Toggle table of contents" data-astro-cid-p33bl5ka> <svg viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-p33bl5ka> <circle cx="8" cy="8" r="6.5" data-astro-cid-p33bl5ka></circle> <circle cx="8" cy="8" r="6.5" transform="rotate(-90 8 8)" data-astro-cid-p33bl5ka></circle> </svg> <toc-current data-astro-cid-p33bl5ka="true">대중교통 위젯을 기획하며 알아본 Android·iOS 위젯의 제약</toc-current> <svg width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-p33bl5ka="true"><path fill="currentColor" d="m12.37 15.835l6.43-6.63C19.201 8.79 18.958 8 18.43 8H5.57c-.528 0-.771.79-.37 1.205l6.43 6.63c.213.22.527.22.74 0" /></svg> </label> <ul data-bar data-astro-cid-p33bl5ka> <li data-depth="3" data-astro-cid-p33bl5ka> <a href="#위젯-하나에-여러-페이지-넣기" data-astro-cid-p33bl5ka>위젯 하나에 여러 페이지 넣기</a> </li><li data-depth="3" data-astro-cid-p33bl5ka> <a href="#위젯은-스스로-실시간-조회를-할-수-없다" data-astro-cid-p33bl5ka>위젯은 스스로 실시간 조회를 할 수 없다</a> </li><li data-depth="3" data-astro-cid-p33bl5ka> <a href="#시간대별-전환은-타임라인으로" data-astro-cid-p33bl5ka>시간대별 전환은 타임라인으로</a> </li><li data-depth="3" data-astro-cid-p33bl5ka> <a href="#위젯은-네이티브-코드로-그린다" data-astro-cid-p33bl5ka>위젯은 네이티브 코드로 그린다</a> </li><li data-depth="3" data-astro-cid-p33bl5ka> <a href="#참고-자료" data-astro-cid-p33bl5ka>참고 자료</a> </li> </ul> </nav> </page-toc>
+      </page-header>
+      <page-content data-astro-cid-ju4pidww="true">
+        <main data-astro-cid-ju4pidww>
+  
+  
+  <button data-icon-button data-scroll-top data-floating="true" aria-label="Scroll to top" data-astro-cid-p774adf7> <svg width="1em" height="1em" viewBox="0 0 256 256" data-astro-cid-p774adf7="true"><path fill="currentColor" d="M208.49 120.49a12 12 0 0 1-17 0L140 69v147a12 12 0 0 1-24 0V69l-51.51 51.49a12 12 0 0 1-17-17l72-72a12 12 0 0 1 17 0l72 72a12 12 0 0 1 0 17" /></svg> </button> 
+  <article data-url="/blog/mobile-widget-constraints" data-title="대중교통 위젯을 기획하며 알아본 Android·iOS 위젯의 제약 | AwesomeMinsik" data-astro-cid-vvdrgdaw> <header data-astro-cid-vvdrgdaw> <h1 data-astro-cid-vvdrgdaw>대중교통 위젯을 기획하며 알아본 Android·iOS 위젯의 제약</h1> <post-meta data-astro-cid-vvdrgdaw="true">
+            <post-authors data-astro-cid-vvdrgdaw="true">
+                <author-avatars data-astro-cid-vvdrgdaw="true">
+                  <img src="https://github.com/AwesomeMinsik.png" alt="AwesomeMinsik" width="18" height="18" data-astro-cid-vvdrgdaw>
+                </author-avatars>
+                <author-names data-astro-cid-vvdrgdaw="true">
+                  <a href="/authors/awesomeminsik" data-astro-cid-vvdrgdaw>AwesomeMinsik</a>
+                </author-names>
+              </post-authors>
+            <time datetime="2026-11-17T00:00:00.000Z" data-astro-cid-vvdrgdaw>2026년 11월 17일</time>
+            <post-category data-astro-cid-vvdrgdaw="true">
+                <a href="/categories/dev" data-astro-cid-vvdrgdaw>개발</a>
+              </post-category>
+            <post-tags data-astro-cid-vvdrgdaw="true">
+                <a href="/tags/위젯" data-astro-cid-vvdrgdaw>#위젯</a><a href="/tags/android" data-astro-cid-vvdrgdaw>#android</a><a href="/tags/ios" data-astro-cid-vvdrgdaw>#ios</a><a href="/tags/widgetkit" data-astro-cid-vvdrgdaw>#widgetkit</a><a href="/tags/glance" data-astro-cid-vvdrgdaw>#glance</a>
+              </post-tags>
+          </post-meta>  </header>  <prose-content data-astro-cid-vvdrgdaw="true">
+          <p><a href="/blog/transit-widget-planning">대중교통 위젯 앱을 기획</a>하면서, 위젯에 담아야 하는 정보를 카테고리별로 나눠야 할 필요성을 느꼈다. 출퇴근 반복 노선, 기타 노선처럼 여러 페이지를 위젯 자체에 만들고, 위젯 안에서 버튼이나 스와이프로 넘겨 보게 하고 싶었다. 스와이프는 위아래 방향이어야 했다. 좌우 스와이프는 홈 화면에서 앱을 찾을 때 쓰는 동작이라 오히려 방해될 것 같았다.</p>
+<p>그래서 이게 가능한지 찾아봤는데, Android와 iOS의 위젯 기능이 달랐고 특히 iOS가 제한적이어서 기획과 설계를 보완해야 했다.</p>
+<hr>
+<h3 id="위젯-하나에-여러-페이지-넣기">위젯 하나에 여러 페이지 넣기<a data-heading-anchor="" href="#위젯-하나에-여러-페이지-넣기" aria-label="Link to this section" tabindex="-1"></a></h3>
+<p>Android에서는 위젯 하나로 가능했다. 반면 iOS 위젯은 기능이 제한적이어서 위젯 안에서 스와이프로 페이지를 넘길 수 없었다. 그래서 iOS에서는 서로 다른 정보를 담은 위젯을 여러 개 만들고, 이 위젯들을 하나로 합쳐 위아래로 스와이프해서 보는 방식을 쓰기로 했다. 여기까지는 AI를 통해 알아본 내용이다.</p>
+<p>iOS에서 위젯을 합치는 기능은 <strong>스마트 스택</strong>이다. 앱을 길게 눌러 다른 앱과 합치면 폴더가 만들어지는 것처럼, 위젯을 다른 위젯과 합치면 위아래로 스와이프해서 다른 위젯을 볼 수 있다.</p>
+<p>Android 쪽은 조건이 붙는다. Android 공식 문서에 따르면 위젯 도구인 Glance의 <code>LazyColumn</code>에서 스크롤을 멈추면 항목이 한 장씩 딱 맞춰 붙는 스냅 스크롤을 쓸 수 있다.</p>
+<p>다만 Glance 1.3.0-alpha02 이상, <code>compileSdk</code> 37 이상이 필요하고 Android 17 이상 기기에서만 동작한다. 지원하지 않는 기기에서는 일반 스크롤로 대체한다(<a href="https://developer.android.com/develop/ui/compose/glance/build-ui#snap-scrolling" target="_blank" rel="nofollow noreferrer noopener">Build UI with Glance</a>). 이 조건은 적어 두고, 최소 지원 OS 버전은 나중에 고민하기로 했다.</p>
+<hr>
+<h3 id="위젯은-스스로-실시간-조회를-할-수-없다">위젯은 스스로 실시간 조회를 할 수 없다<a data-heading-anchor="" href="#위젯은-스스로-실시간-조회를-할-수-없다" aria-label="Link to this section" tabindex="-1"></a></h3>
+<p>사용자 개입 없이 위젯이 스스로 서버에 실시간으로 계속 요청할 수는 없게 되어 있다. 공식 문서 기준으로 정리하면 이렇다.</p>
+<ul>
+<li><strong>Android</strong>: 위젯의 기본 갱신 설정(<code>updatePeriodMillis</code>)은 30분보다 짧게 설정할 수 없다. 더 자주 갱신하려면 이 값을 끄고 WorkManager로 갱신을 예약하는데, 이것도 15분 정도 주기다(<a href="https://developer.android.com/develop/ui/views/appwidgets/advanced" target="_blank" rel="nofollow noreferrer noopener">Create an advanced widget</a>, <a href="https://developer.android.com/develop/ui/compose/glance/glance-app-widget" target="_blank" rel="nofollow noreferrer noopener">Manage and update GlanceAppWidget</a>).</li>
+<li><strong>iOS</strong>: 위젯 갱신에는 하루 단위 예산이 있다. 위젯이 얼마나 자주 보이는지 등에 따라 예산이 달라진다(<a href="https://developer.apple.com/documentation/widgetkit/keeping-a-widget-up-to-date" target="_blank" rel="nofollow noreferrer noopener">Keeping a widget up to date</a>).</li>
+</ul>
+<p>그래서 새로고침처럼 사용자가 정보가 필요한 시점에 실시간 정보를 볼 수 있도록 하기로 했다.</p>
+<p>위젯이 화면에 노출되는 시점을 트리거로 쓰는 방법도 생각했다. 하지만 확인해 보니 iOS에는 위젯이 화면에 보이는 순간을 알려 주는 공식 방법이 없었다. 개발자 포럼에도 같은 질문이 올라와 있지만 공식 답변은 없다(<a href="https://developer.apple.com/forums/thread/654928" target="_blank" rel="nofollow noreferrer noopener">Apple Developer Forums</a>). 이 아이디어는 서버를 구축한 뒤 할 일 목록에 남겨 둘 생각이다.</p>
+<hr>
+<h3 id="시간대별-전환은-타임라인으로">시간대별 전환은 타임라인으로<a data-heading-anchor="" href="#시간대별-전환은-타임라인으로" aria-label="Link to this section" tabindex="-1"></a></h3>
+<p>출퇴근 시간대에 따라 위젯이 보여 주는 노선을 바꾸는 기능을 어떻게 구현하는지도 알아봤다. iOS 위젯은 타임라인으로 동작한다. Apple 문서에 따르면 미래 시각별로 보여 줄 화면(엔트리)을 미리 만들어 두면, 시스템이 그 시각에 맞춰 화면을 바꾼다(<a href="https://developer.apple.com/documentation/widgetkit/keeping-a-widget-up-to-date" target="_blank" rel="nofollow noreferrer noopener">Keeping a widget up to date</a>).</p>
+<p>Android에서 정해진 시각에 위젯을 바꾸는 방법은 아직 확인하지 않았다.</p>
+<p>서버에서 API를 호출해 DB 테이블이 바뀔 때마다 트리거로 위젯을 갱신하는 방식은 이때 고려해 보지 않았다. OS(Apple)는 타임라인으로 위젯을 언제 갱신할지에 대한 기준(가이드라인)만 정해 준 것이고, 내 앱의 실시간 정보가 바뀌는 시점과 자동으로 맞춰지지는 않는다. 둘을 맞추려면 내가 의도적으로 맞춰야 한다고 이해했다.</p>
+<p>처음에는 10초~30초 주기로 계속 정보를 조회하는 건 내가 직접 해 주면 된다고 이해했다. 그런데 다시 확인해 보니 위에서 정리한 갱신 제한 때문에 위젯은 두 OS 모두 그렇게 짧은 주기로 스스로 조회할 수 없었다.</p>
+<hr>
+<h3 id="위젯은-네이티브-코드로-그린다">위젯은 네이티브 코드로 그린다<a data-heading-anchor="" href="#위젯은-네이티브-코드로-그린다" aria-label="Link to this section" tabindex="-1"></a></h3>
+<p>iOS와 Android 위젯은 둘 다 네이티브로 그려내기 때문에, Flutter 같은 크로스플랫폼 프레임워크로는 위젯 화면을 작성할 수 없다. iOS는 SwiftUI(WidgetKit) 위젯 익스텐션, Android는 Kotlin 위젯을 따로 만들어야 한다(<a href="https://codelabs.developers.google.com/flutter-home-screen-widgets" target="_blank" rel="nofollow noreferrer noopener">Adding a Home Screen widget to your Flutter App</a>). Dart로 위젯을 만드는 방법은 안정적인지 검증해 보지 않아서 나중에 알아봐야 한다.</p>
+<p>두 플랫폼을 비교하면 이렇다.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Android</th>
+<th>iOS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>위젯 안에서 페이지 넘기기</td>
+<td>위젯 하나로 가능 (스냅 스크롤은 Android 17+, Glance 알파)</td>
+<td>불가. 위젯 여러 개를 스마트 스택으로 합쳐 위아래로 넘김</td>
+</tr>
+<tr>
+<td>스스로 갱신</td>
+<td><code>updatePeriodMillis</code> 최소 30분, WorkManager 15분 정도</td>
+<td>하루 단위 갱신 예산</td>
+</tr>
+<tr>
+<td>시간대별 전환</td>
+<td>아직 확인하지 않음</td>
+<td>타임라인 엔트리를 미리 만들어 둠</td>
+</tr>
+<tr>
+<td>화면 노출 감지</td>
+<td>확인하지 못함</td>
+<td>공식 방법 없음</td>
+</tr>
+<tr>
+<td>위젯 UI 코드</td>
+<td>Kotlin (RemoteViews, Glance)</td>
+<td>SwiftUI (WidgetKit)</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<p>아직 정하지 못한 것도 있다. 최소 지원 OS 버전과 Dart로 위젯을 만드는 방법의 안정성은 나중에 알아볼 생각이다. 위젯 노출 시점을 갱신 트리거로 쓰는 아이디어는 서버를 구축한 뒤 할 일 목록에 남겨 둘 생각이다.</p>
+<hr>
+<h3 id="참고-자료">참고 자료<a data-heading-anchor="" href="#참고-자료" aria-label="Link to this section" tabindex="-1"></a></h3>
+<ul>
+<li><a href="https://developer.android.com/develop/ui/compose/glance/build-ui" target="_blank" rel="nofollow noreferrer noopener">Build UI with Glance — Android Developers</a></li>
+<li><a href="https://developer.android.com/develop/ui/views/appwidgets/advanced" target="_blank" rel="nofollow noreferrer noopener">Create an advanced widget — Android Developers</a></li>
+<li><a href="https://developer.android.com/develop/ui/compose/glance/glance-app-widget" target="_blank" rel="nofollow noreferrer noopener">Manage and update GlanceAppWidget — Android Developers</a></li>
+<li><a href="https://developer.apple.com/documentation/widgetkit/keeping-a-widget-up-to-date" target="_blank" rel="nofollow noreferrer noopener">Keeping a widget up to date — Apple Developer</a></li>
+<li><a href="https://developer.apple.com/forums/thread/654928" target="_blank" rel="nofollow noreferrer noopener">onDisappear not getting called for widget — Apple Developer Forums</a></li>
+<li><a href="https://codelabs.developers.google.com/flutter-home-screen-widgets" target="_blank" rel="nofollow noreferrer noopener">Adding a Home Screen widget to your Flutter App — Google Codelabs</a></li>
+</ul>
+
+        </prose-content> </article></main>
+        <page-footer data-astro-cid-ju4pidww="true"><footer data-astro-cid-jo6i4kqk> <p data-astro-cid-jo6i4kqk>
+&copy; 2026 AwesomeMinsik </p> <ul data-astro-cid-o2gh7vpa> <li data-astro-cid-o2gh7vpa> <a href="https://github.com/AwesomeMinsik" data-icon-button target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub" data-astro-cid-o2gh7vpa> <svg width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-o2gh7vpa="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" /></svg> </a> </li><li data-astro-cid-o2gh7vpa> <a href="/rss.xml" data-icon-button target="_blank" rel="noopener noreferrer" aria-label="RSS" title="RSS" data-astro-cid-o2gh7vpa> <svg width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-o2gh7vpa="true"><path fill="currentColor" fill-rule="evenodd" d="M3 10c0-3.771 0-5.657 1.172-6.828S7.229 2 11 2h2c3.771 0 5.657 0 6.828 1.172S21 6.229 21 10v4c0 3.771 0 5.657-1.172 6.828S16.771 22 13 22h-2c-3.771 0-5.657 0-6.828-1.172S3 17.771 3 14zm3 2c0-1.414 0-2.121.44-2.56C6.878 9 7.585 9 9 9h6c1.414 0 2.121 0 2.56.44c.44.439.44 1.146.44 2.56v4c0 1.414 0 2.121-.44 2.56c-.439.44-1.146.44-2.56.44H9c-1.414 0-2.121 0-2.56-.44C6 18.122 6 17.415 6 16zm1-6.75a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5z" clip-rule="evenodd" /></svg> </a> </li> </ul> </footer></page-footer>
+      </page-content>
+    </page-grid> </body> </html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html><html lang="ko-KR" dir="ltr" data-astro-cid-ju4pidww> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes"><meta name="generator" content="Astro v7.0.2"><meta name="HandheldFriendly" content="True"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="AwesomeMinsik"><meta name="format-detection" content="telephone=no,date=no,address=no,email=no,url=no"><meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)"><link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="shortcut icon" href="/favicon.ico"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><link rel="sitemap" href="/sitemap-index.xml"><link rel="alternate" type="application/rss+xml" title="AwesomeMinsik" href="https://awesomeminsik.github.io/rss.xml"><link rel="preload" href="/_astro/IBMPlexSans-VariableFont_wdth_wght.Dew2wRiQ.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/_astro/IBMPlexSans-Italic-VariableFont_wdth_wght.pQNzRgz1.woff2" as="font" type="font/woff2" crossorigin><script>
+    const theme = localStorage.theme
+    if (theme === "light" || theme === "dark")
+      document.documentElement.dataset.theme = theme
+  </script>
+    <title>기획 문서를 나누고, 에이전트에게 먼저 맡길 일을 정하기 | AwesomeMinsik</title> <meta name="description" content="세션 하나로 기획하다 보니 여러 주제가 한 문서에 섞였다. 문서 하나가 질문 하나에 답하도록 기획 문서를 다섯 개로 나누고, 에이전트에게는 서버 구축·DB·기능 구현처럼 당장 필요한 일부터 맡기기로 했다."> <link rel="canonical" href="https://awesomeminsik.github.io/blog/planning-docs-and-agent-scope/"> <meta property="og:title" content="기획 문서를 나누고, 에이전트에게 먼저 맡길 일을 정하기"> <meta property="og:description" content="세션 하나로 기획하다 보니 여러 주제가 한 문서에 섞였다. 문서 하나가 질문 하나에 답하도록 기획 문서를 다섯 개로 나누고, 에이전트에게는 서버 구축·DB·기능 구현처럼 당장 필요한 일부터 맡기기로 했다."> <meta property="og:type" content="article"> <meta property="og:url" content="https://awesomeminsik.github.io/blog/planning-docs-and-agent-scope/"> <meta property="og:site_name" content="AwesomeMinsik"> <meta property="og:locale" content="ko_KR"> <meta property="og:image" content="https://awesomeminsik.github.io/static/1200x630.png"> <meta property="og:image:alt" content="기획 문서를 나누고, 에이전트에게 먼저 맡길 일을 정하기"> <meta name="twitter:card" content="summary_large_image"> <meta name="twitter:title" content="기획 문서를 나누고, 에이전트에게 먼저 맡길 일을 정하기"> <meta name="twitter:description" content="세션 하나로 기획하다 보니 여러 주제가 한 문서에 섞였다. 문서 하나가 질문 하나에 답하도록 기획 문서를 다섯 개로 나누고, 에이전트에게는 서버 구축·DB·기능 구현처럼 당장 필요한 일부터 맡기기로 했다."> <meta name="twitter:image" content="https://awesomeminsik.github.io/static/1200x630.png"> <meta name="twitter:image:alt" content="기획 문서를 나누고, 에이전트에게 먼저 맡길 일을 정하기"> <meta name="twitter:creator" content="AwesomeMinsik"> <meta property="article:published_time" content="2026-11-10T00:00:00.000Z"> <meta property="article:author" content="AwesomeMinsik">
+  <link rel="stylesheet" href="/_astro/_..BzPQQvqP.css"><link rel="stylesheet" href="/_astro/Layout.Dbufmzf6.css"><script type="module" src="/_astro/page.169VI7mI.js"></script></head> <body data-astro-cid-ju4pidww> <script type="module">var e=()=>{let e=document.documentElement,t=e.dataset.theme===`dark`||!e.dataset.theme&&matchMedia(`(prefers-color-scheme: dark)`).matches?`light`:`dark`;e.dataset.theme=t,localStorage.theme=t},t=document.getElementById(`theme-toggle`);t&&(t.onclick=e);</script><script type="module">var e=[...document.querySelectorAll(`[data-scroll-top]`)],t=()=>{let t=scrollY>innerHeight*.5;for(let n of e)n.toggleAttribute(`data-visible`,t)};addEventListener(`scroll`,t,{passive:!0}),t(),document.addEventListener(`click`,e=>{e.target.closest(`[data-scroll-top]`)&&window.scrollTo({top:0})});</script><script type="module" src="/_astro/TableOfContents.astro_astro_type_script_index_0_lang.BXJQX1UU.js"></script><page-grid data-astro-cid-ju4pidww="true">
+      <page-header data-astro-cid-ju4pidww="true">
+        <page-nav data-astro-cid-ju4pidww="true">
+          <aside data-bar data-astro-cid-wv7whodv> <sidebar-inner data-astro-cid-wv7whodv="true">
+    <a href="/" aria-label="AwesomeMinsik" data-astro-cid-wv7whodv> <svg width="512" height="512" viewBox="0 0 512 512" fill="none" data-astro-cid-wv7whodv="true">
+<g clip-path="url(#clip0_741_1317)">
+<path d="M512 366H72V438H512V512H0V292H440V220H0V0H512V74H72V146H512V366Z" fill="currentColor" />
+</g>
+<defs>
+<clipPath id="clip0_741_1317">
+<rect width="512" height="512" fill="white" />
+</clipPath>
+</defs>
+</svg> <span data-astro-cid-wv7whodv>AwesomeMinsik</span> </a>
+    <nav data-astro-cid-wv7whodv> <ul data-astro-cid-wv7whodv> <li data-astro-cid-wv7whodv> <a href="/blog" data-astro-cid-wv7whodv> Blog </a> <ul data-astro-cid-wv7whodv> <li data-astro-cid-wv7whodv> <a href="/blog/planning-docs-and-agent-scope" aria-current="page" data-astro-cid-wv7whodv> 기획 문서를 나누고, 에이전트에게 먼저 맡길 일을 정하기 </a> </li> </ul> </li><li data-astro-cid-wv7whodv> <a href="/categories" data-astro-cid-wv7whodv> Categories </a>  </li><li data-astro-cid-wv7whodv> <a href="/projects" data-astro-cid-wv7whodv> Projects </a>  </li><li data-astro-cid-wv7whodv> <a href="/authors" data-astro-cid-wv7whodv> Authors </a>  </li>  </ul> </nav>
+  </sidebar-inner> <sidebar-toggle data-astro-cid-wv7whodv="true">
+    <button id="theme-toggle" data-icon-button aria-label="Toggle theme"> <light-icon><svg width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M12 7a5 5 0 1 0 0 10a5 5 0 0 0 0-10" /><path fill="currentColor" fill-rule="evenodd" d="M12 1a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V2a1 1 0 0 1 1-1M3.293 3.293a1 1 0 0 1 1.414 0l1.5 1.5a1 1 0 0 1-1.414 1.414l-1.5-1.5a1 1 0 0 1 0-1.414m17.414 0a1 1 0 0 1 0 1.414l-1.5 1.5a1 1 0 1 1-1.414-1.414l1.5-1.5a1 1 0 0 1 1.414 0M1 12a1 1 0 0 1 1-1h1a1 1 0 1 1 0 2H2a1 1 0 0 1-1-1m19 0a1 1 0 0 1 1-1h1a1 1 0 1 1 0 2h-1a1 1 0 0 1-1-1M6.207 17.793a1 1 0 0 1 0 1.414l-1.5 1.5a1 1 0 0 1-1.414-1.414l1.5-1.5a1 1 0 0 1 1.414 0m11.586 0a1 1 0 0 1 1.414 0l1.5 1.5a1 1 0 0 1-1.414 1.414l-1.5-1.5a1 1 0 0 1 0-1.414M12 20a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1" clip-rule="evenodd" /></svg></light-icon> <dark-icon><svg width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M20.958 15.325c.204-.486-.379-.9-.868-.684a7.7 7.7 0 0 1-3.101.648c-4.185 0-7.577-3.324-7.577-7.425a7.3 7.3 0 0 1 1.134-3.91c.284-.448-.057-1.068-.577-.936C5.96 4.041 3 7.613 3 11.862C3 16.909 7.175 21 12.326 21c3.9 0 7.24-2.345 8.632-5.675" /><path fill="currentColor" d="M15.611 3.103c-.53-.354-1.162.278-.809.808l.63.945a2.33 2.33 0 0 1 0 2.588l-.63.945c-.353.53.28 1.162.81.808l.944-.63a2.33 2.33 0 0 1 2.588 0l.945.63c.53.354 1.162-.278.808-.808l-.63-.945a2.33 2.33 0 0 1 0-2.588l.63-.945c.354-.53-.278-1.162-.809-.808l-.944.63a2.33 2.33 0 0 1-2.588 0z" /></svg></dark-icon> </button> 
+    <post-actions data-astro-cid-q4ja3wfd="true">
+  <a href="/blog/agent-environment-setup" data-icon-button data-dir="prev" aria-label="Previous post: 에이전트 개발환경을 처음 구성하며 정한 것: 역할 나누기, 하네스·스킬, 세션 분기" title="에이전트 개발환경을 처음 구성하며 정한 것: 역할 나누기, 하네스·스킬, 세션 분기" data-astro-cid-q4ja3wfd> <svg width="1em" height="1em" viewBox="0 0 256 256" data-astro-cid-q4ja3wfd="true"><path fill="currentColor" d="M228 128a12 12 0 0 1-12 12H69l51.52 51.51a12 12 0 0 1-17 17l-72-72a12 12 0 0 1 0-17l72-72a12 12 0 0 1 17 17L69 116h147a12 12 0 0 1 12 12" /></svg> </a>
+  <a href="/blog/transit-widget-planning" data-icon-button data-dir="next" aria-label="Next post: 같은 공공데이터로 만드는 대중교통 위젯, 차별점은 위젯 경험에서 찾기로 했다" title="같은 공공데이터로 만드는 대중교통 위젯, 차별점은 위젯 경험에서 찾기로 했다" data-astro-cid-q4ja3wfd> <svg width="1em" height="1em" viewBox="0 0 256 256" data-astro-cid-q4ja3wfd="true"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01" /></svg> </a>
+  <button data-icon-button data-scroll-top aria-label="Scroll to top" data-astro-cid-p774adf7> <svg width="1em" height="1em" viewBox="0 0 256 256" data-astro-cid-p774adf7="true"><path fill="currentColor" d="M208.49 120.49a12 12 0 0 1-17 0L140 69v147a12 12 0 0 1-24 0V69l-51.51 51.49a12 12 0 0 1-17-17l72-72a12 12 0 0 1 17 0l72 72a12 12 0 0 1 0 17" /></svg> </button> 
+</post-actions>
+  </sidebar-toggle> </aside>
+        </page-nav>
+        <page-toc data-astro-cid-ju4pidww="true"><nav aria-label="Table of contents" data-astro-cid-p33bl5ka> <toc-title aria-hidden="true" data-astro-cid-p33bl5ka="true"><span data-astro-cid-p33bl5ka>기획 문서를 나누고, 에이전트에게 먼저 맡길 일을 정하기</span></toc-title> <label data-bar data-astro-cid-p33bl5ka> <input type="checkbox" aria-label="Toggle table of contents" data-astro-cid-p33bl5ka> <svg viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-p33bl5ka> <circle cx="8" cy="8" r="6.5" data-astro-cid-p33bl5ka></circle> <circle cx="8" cy="8" r="6.5" transform="rotate(-90 8 8)" data-astro-cid-p33bl5ka></circle> </svg> <toc-current data-astro-cid-p33bl5ka="true">기획 문서를 나누고, 에이전트에게 먼저 맡길 일을 정하기</toc-current> <svg width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-p33bl5ka="true"><path fill="currentColor" d="m12.37 15.835l6.43-6.63C19.201 8.79 18.958 8 18.43 8H5.57c-.528 0-.771.79-.37 1.205l6.43 6.63c.213.22.527.22.74 0" /></svg> </label> <ul data-bar data-astro-cid-p33bl5ka> <li data-depth="3" data-astro-cid-p33bl5ka> <a href="#먼저-내용은-그대로-두고-나누기" data-astro-cid-p33bl5ka>먼저 내용은 그대로 두고 나누기</a> </li><li data-depth="3" data-astro-cid-p33bl5ka> <a href="#다섯-문서로-정리하기" data-astro-cid-p33bl5ka>다섯 문서로 정리하기</a> </li><li data-depth="3" data-astro-cid-p33bl5ka> <a href="#나눈-뒤-충돌-정리" data-astro-cid-p33bl5ka>나눈 뒤 충돌 정리</a> </li><li data-depth="3" data-astro-cid-p33bl5ka> <a href="#에이전트에게-먼저-맡길-일" data-astro-cid-p33bl5ka>에이전트에게 먼저 맡길 일</a> </li> </ul> </nav> </page-toc>
+      </page-header>
+      <page-content data-astro-cid-ju4pidww="true">
+        <main data-astro-cid-ju4pidww>
+  
+  
+  <button data-icon-button data-scroll-top data-floating="true" aria-label="Scroll to top" data-astro-cid-p774adf7> <svg width="1em" height="1em" viewBox="0 0 256 256" data-astro-cid-p774adf7="true"><path fill="currentColor" d="M208.49 120.49a12 12 0 0 1-17 0L140 69v147a12 12 0 0 1-24 0V69l-51.51 51.49a12 12 0 0 1-17-17l72-72a12 12 0 0 1 17 0l72 72a12 12 0 0 1 0 17" /></svg> </button> 
+  <article data-url="/blog/planning-docs-and-agent-scope" data-title="기획 문서를 나누고, 에이전트에게 먼저 맡길 일을 정하기 | AwesomeMinsik" data-astro-cid-vvdrgdaw> <header data-astro-cid-vvdrgdaw> <h1 data-astro-cid-vvdrgdaw>기획 문서를 나누고, 에이전트에게 먼저 맡길 일을 정하기</h1> <post-meta data-astro-cid-vvdrgdaw="true">
+            <post-authors data-astro-cid-vvdrgdaw="true">
+                <author-avatars data-astro-cid-vvdrgdaw="true">
+                  <img src="https://github.com/AwesomeMinsik.png" alt="AwesomeMinsik" width="18" height="18" data-astro-cid-vvdrgdaw>
+                </author-avatars>
+                <author-names data-astro-cid-vvdrgdaw="true">
+                  <a href="/authors/awesomeminsik" data-astro-cid-vvdrgdaw>AwesomeMinsik</a>
+                </author-names>
+              </post-authors>
+            <time datetime="2026-11-10T00:00:00.000Z" data-astro-cid-vvdrgdaw>2026년 11월 10일</time>
+            <post-category data-astro-cid-vvdrgdaw="true">
+                <a href="/categories/agent-env" data-astro-cid-vvdrgdaw>에이전트 작업환경</a>
+              </post-category>
+            <post-tags data-astro-cid-vvdrgdaw="true">
+                <a href="/tags/에이전트" data-astro-cid-vvdrgdaw>#에이전트</a><a href="/tags/문서화" data-astro-cid-vvdrgdaw>#문서화</a><a href="/tags/기획" data-astro-cid-vvdrgdaw>#기획</a><a href="/tags/하네스" data-astro-cid-vvdrgdaw>#하네스</a>
+              </post-tags>
+          </post-meta>  </header>  <prose-content data-astro-cid-vvdrgdaw="true">
+          <p>대중교통 위젯 앱을 세션 하나에서 기획하다 보니, 작업 환경, API와 데이터 검증, 아키텍처 같은 여러 주제가 한 문서에 섞여 있었다. 세부 내용을 파악하기가 힘들어졌다. 원래 이렇게 쓰는 건지 궁금했고, 좀 나눠야 할 필요가 있어 보였다.</p>
+<hr>
+<h3 id="먼저-내용은-그대로-두고-나누기">먼저 내용은 그대로 두고 나누기<a data-heading-anchor="" href="#먼저-내용은-그대로-두고-나누기" aria-label="Link to this section" tabindex="-1"></a></h3>
+<p>처음에는 기존 기획서를 내용 수정 없이 세 문서로 분류만 했다. 제품 기획과 기술 설계, 진행 순서와 데이터, 리스크다. 문서끼리 이어지는 부분은 나중에 하네스나 문서 체계를 정리할 때 링크를 걸 수 있도록, 구분만 할 수 있게 작게 표시해 두었다.</p>
+<p>사실 AI가 먼저 다섯 문서로 나누는 안을 냈었는데, 그 답을 끝까지 읽지 않은 채 세 문서로 나누게 했다. 그래서 두 방식이 무엇이 다른지 비교해 보면서 기준을 잡기로 했다. AI가 든 기준은 세 가지였고, 그대로 받아들였다.</p>
+<ul>
+<li>문서 하나는 질문 하나에 답한다. “무엇을 왜 만드나”와 “어떻게 만드나”는 다른 질문이다.</li>
+<li>같은 내용은 한 곳에만 둔다. 두 곳에 있으면 한쪽만 고쳐져서 내용이 어긋난다.</li>
+<li>바뀌는 속도가 다르면 나눈다. 거의 바뀌지 않는 제품 기획과 매일 바뀌는 진행 상황이 한 문서에 있으면, 자주 바뀌는 쪽 때문에 문서 전체를 계속 고치게 된다.</li>
+</ul>
+<hr>
+<h3 id="다섯-문서로-정리하기">다섯 문서로 정리하기<a data-heading-anchor="" href="#다섯-문서로-정리하기" aria-label="Link to this section" tabindex="-1"></a></h3>
+<p>AI는 세 문서도 좋은 중간 단계이고, 하네스와 문서 체계를 정리할 때 한 번에 바꿔도 된다고 했다. 하지만 지금 해 두고, 하네스 문서 체계를 정리하기 전에 내 머릿속에 한 번 넣어 두고 싶었다.</p>
+<p>나누다 보니 문서에서 실제 작업을 진행할 에이전트 단위가 구분됐다. 나중에 하네스 규칙이나 스킬, 문서 같은 에이전트 환경을 만들 때 미리 단위를 구분해 두면 작성이 더 빠르고 정확할 것 같았다. 그렇게 문서 지도 하나와 다섯 문서로 정리했다.</p>
+<table>
+<thead>
+<tr>
+<th>문서</th>
+<th>답하는 질문</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>문서 지도</td>
+<td>어느 문서에 무엇이 있나</td>
+</tr>
+<tr>
+<td>제품 기획서</td>
+<td>무엇을 왜 만드나</td>
+</tr>
+<tr>
+<td>기술 설계 개요</td>
+<td>어떻게 만드나</td>
+</tr>
+<tr>
+<td>데이터 소스</td>
+<td>어떤 데이터를 어디서 얼마나 쓰나</td>
+</tr>
+<tr>
+<td>로드맵·진행</td>
+<td>어디까지 왔고 다음은 무엇인가</td>
+</tr>
+<tr>
+<td>리스크·법규·미결정</td>
+<td>무엇이 위험하고 아직 안 정했나</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h3 id="나눈-뒤-충돌-정리">나눈 뒤 충돌 정리<a data-heading-anchor="" href="#나눈-뒤-충돌-정리" aria-label="Link to this section" tabindex="-1"></a></h3>
+<p>내용을 고치지 않고 옮기기만 해서, 원래 기획서 안에 있던 중복과 어긋남이 문서 사이로 그대로 넘어왔다. AI로 찾아보니 내용이 어긋나는 곳이 2개, 같은 내용이 두 곳에 있는 곳이 4개였다.</p>
+<p>분류하고 난 다음, 내용끼리 충돌하는 부분을 고쳐서 내용의 주체에 어울리는 문서로 옮겼다. 예를 들어 API 종류와 설명, 데이터 현황은 데이터 소스 문서로 빼는 식이다.</p>
+<hr>
+<h3 id="에이전트에게-먼저-맡길-일">에이전트에게 먼저 맡길 일<a data-heading-anchor="" href="#에이전트에게-먼저-맡길-일" aria-label="Link to this section" tabindex="-1"></a></h3>
+<p>문서를 정리하면서 에이전트를 어디에 쓸지도 생각했다. 데이터 검증, API 신청, 콘텐츠 기획, 기술 설계보다는 서버 구축, DB 스키마 설계와 구축, 기능 구현, 그리고 이를 아우르는 CI/CD(지속적 통합·배포)에서 에이전트가 필요하다고 봤다.</p>
+<p>앞쪽 작업에 에이전트가 필요 없다는 말은 아니다. 다만 서버 구축, DB 설계, 기능 구현은 에이전트 영역으로 확실히 옮겨야 한다고 판단했다. 이제 막 초기 기획이 나온 시점에 모든 작업을 에이전트화하려면 이 프로젝트를 언제 시작하게 될지 모른다. 그래서 당장 필요한 것부터 만들기로 정했다.</p>
+<p>에이전트로 따로 둘지, 절차 문서(스킬)로 둘지를 나누는 기준도 AI로 찾아봤는데, 세 가지 중 두 가지를 받아들였던 것 같다. 리뷰나 테스트처럼 작성자의 맥락과 분리된 시각이 필요한 일(독립된 시각), 그리고 API 탐색이나 어댑터 구현처럼 대상만 바꿔 같은 일을 반복해서 병렬로 돌릴 때 효과가 큰 일(병렬 효과)이다.</p>
+<p>이유는 기준 이름에 이미 들어 있다. <a href="/blog/agent-environment-setup">에이전트 작업 환경을 구성하면서</a> 테스트·리뷰를 코드 작성 역할과 따로 뗀 것도 같은 취지다.</p>
+<p>서버·DB 단계로 넘어갈 때부터는 지금까지 만든 문서에서 에이전트가 참고해야 하는 부분을 하네스와 스킬 문서로 작성해서 에이전트 작업을 할 생각이다.</p>
+
+        </prose-content> </article></main>
+        <page-footer data-astro-cid-ju4pidww="true"><footer data-astro-cid-jo6i4kqk> <p data-astro-cid-jo6i4kqk>
+&copy; 2026 AwesomeMinsik </p> <ul data-astro-cid-o2gh7vpa> <li data-astro-cid-o2gh7vpa> <a href="https://github.com/AwesomeMinsik" data-icon-button target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub" data-astro-cid-o2gh7vpa> <svg width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-o2gh7vpa="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" /></svg> </a> </li><li data-astro-cid-o2gh7vpa> <a href="/rss.xml" data-icon-button target="_blank" rel="noopener noreferrer" aria-label="RSS" title="RSS" data-astro-cid-o2gh7vpa> <svg width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-o2gh7vpa="true"><path fill="currentColor" fill-rule="evenodd" d="M3 10c0-3.771 0-5.657 1.172-6.828S7.229 2 11 2h2c3.771 0 5.657 0 6.828 1.172S21 6.229 21 10v4c0 3.771 0 5.657-1.172 6.828S16.771 22 13 22h-2c-3.771 0-5.657 0-6.828-1.172S3 17.771 3 14zm3 2c0-1.414 0-2.121.44-2.56C6.878 9 7.585 9 9 9h6c1.414 0 2.121 0 2.56.44c.44.439.44 1.146.44 2.56v4c0 1.414 0 2.121-.44 2.56c-.439.44-1.146.44-2.56.44H9c-1.414 0-2.121 0-2.56-.44C6 18.122 6 17.415 6 16zm1-6.75a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5z" clip-rule="evenodd" /></svg> </a> </li> </ul> </footer></page-footer>
+      </page-content>
+    </page-grid> </body> </html>
