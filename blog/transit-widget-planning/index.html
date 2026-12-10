@@ -1,0 +1,142 @@
+<!DOCTYPE html><html lang="ko-KR" dir="ltr" data-astro-cid-ju4pidww> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes"><meta name="generator" content="Astro v7.0.2"><meta name="HandheldFriendly" content="True"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="AwesomeMinsik"><meta name="format-detection" content="telephone=no,date=no,address=no,email=no,url=no"><meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)"><link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="shortcut icon" href="/favicon.ico"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><link rel="sitemap" href="/sitemap-index.xml"><link rel="alternate" type="application/rss+xml" title="AwesomeMinsik" href="https://awesomeminsik.github.io/rss.xml"><link rel="preload" href="/_astro/IBMPlexSans-VariableFont_wdth_wght.Dew2wRiQ.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/_astro/IBMPlexSans-Italic-VariableFont_wdth_wght.pQNzRgz1.woff2" as="font" type="font/woff2" crossorigin><script>
+    const theme = localStorage.theme
+    if (theme === "light" || theme === "dark")
+      document.documentElement.dataset.theme = theme
+  </script>
+    <title>같은 공공데이터로 만드는 대중교통 위젯, 차별점은 위젯 경험에서 찾기로 했다 | AwesomeMinsik</title> <meta name="description" content="만들려던 기능이 이미 네이버 지도 위젯에 있다는 걸 알고, 같은 공공 API를 쓰는 대신 위젯 사용자 경험과 경로 전환 방식에서 차별점을 찾아본 기획 기록."> <link rel="canonical" href="https://awesomeminsik.github.io/blog/transit-widget-planning/"> <meta property="og:title" content="같은 공공데이터로 만드는 대중교통 위젯, 차별점은 위젯 경험에서 찾기로 했다"> <meta property="og:description" content="만들려던 기능이 이미 네이버 지도 위젯에 있다는 걸 알고, 같은 공공 API를 쓰는 대신 위젯 사용자 경험과 경로 전환 방식에서 차별점을 찾아본 기획 기록."> <meta property="og:type" content="article"> <meta property="og:url" content="https://awesomeminsik.github.io/blog/transit-widget-planning/"> <meta property="og:site_name" content="AwesomeMinsik"> <meta property="og:locale" content="ko_KR"> <meta property="og:image" content="https://awesomeminsik.github.io/static/1200x630.png"> <meta property="og:image:alt" content="같은 공공데이터로 만드는 대중교통 위젯, 차별점은 위젯 경험에서 찾기로 했다"> <meta name="twitter:card" content="summary_large_image"> <meta name="twitter:title" content="같은 공공데이터로 만드는 대중교통 위젯, 차별점은 위젯 경험에서 찾기로 했다"> <meta name="twitter:description" content="만들려던 기능이 이미 네이버 지도 위젯에 있다는 걸 알고, 같은 공공 API를 쓰는 대신 위젯 사용자 경험과 경로 전환 방식에서 차별점을 찾아본 기획 기록."> <meta name="twitter:image" content="https://awesomeminsik.github.io/static/1200x630.png"> <meta name="twitter:image:alt" content="같은 공공데이터로 만드는 대중교통 위젯, 차별점은 위젯 경험에서 찾기로 했다"> <meta name="twitter:creator" content="AwesomeMinsik"> <meta property="article:published_time" content="2026-11-17T00:00:00.000Z"> <meta property="article:author" content="AwesomeMinsik">
+  <link rel="stylesheet" href="/_astro/_..BzPQQvqP.css"><link rel="stylesheet" href="/_astro/Layout.Dbufmzf6.css"><script type="module" src="/_astro/page.169VI7mI.js"></script></head> <body data-astro-cid-ju4pidww> <script type="module">var e=()=>{let e=document.documentElement,t=e.dataset.theme===`dark`||!e.dataset.theme&&matchMedia(`(prefers-color-scheme: dark)`).matches?`light`:`dark`;e.dataset.theme=t,localStorage.theme=t},t=document.getElementById(`theme-toggle`);t&&(t.onclick=e);</script><script type="module">var e=[...document.querySelectorAll(`[data-scroll-top]`)],t=()=>{let t=scrollY>innerHeight*.5;for(let n of e)n.toggleAttribute(`data-visible`,t)};addEventListener(`scroll`,t,{passive:!0}),t(),document.addEventListener(`click`,e=>{e.target.closest(`[data-scroll-top]`)&&window.scrollTo({top:0})});</script><script type="module" src="/_astro/TableOfContents.astro_astro_type_script_index_0_lang.BXJQX1UU.js"></script><page-grid data-astro-cid-ju4pidww="true">
+      <page-header data-astro-cid-ju4pidww="true">
+        <page-nav data-astro-cid-ju4pidww="true">
+          <aside data-bar data-astro-cid-wv7whodv> <sidebar-inner data-astro-cid-wv7whodv="true">
+    <a href="/" aria-label="AwesomeMinsik" data-astro-cid-wv7whodv> <svg width="512" height="512" viewBox="0 0 512 512" fill="none" data-astro-cid-wv7whodv="true">
+<g clip-path="url(#clip0_741_1317)">
+<path d="M512 366H72V438H512V512H0V292H440V220H0V0H512V74H72V146H512V366Z" fill="currentColor" />
+</g>
+<defs>
+<clipPath id="clip0_741_1317">
+<rect width="512" height="512" fill="white" />
+</clipPath>
+</defs>
+</svg> <span data-astro-cid-wv7whodv>AwesomeMinsik</span> </a>
+    <nav data-astro-cid-wv7whodv> <ul data-astro-cid-wv7whodv> <li data-astro-cid-wv7whodv> <a href="/blog" data-astro-cid-wv7whodv> Blog </a> <ul data-astro-cid-wv7whodv> <li data-astro-cid-wv7whodv> <a href="/blog/transit-widget-planning" aria-current="page" data-astro-cid-wv7whodv> 같은 공공데이터로 만드는 대중교통 위젯, 차별점은 위젯 경험에서 찾기로 했다 </a> </li> </ul> </li><li data-astro-cid-wv7whodv> <a href="/categories" data-astro-cid-wv7whodv> Categories </a>  </li><li data-astro-cid-wv7whodv> <a href="/projects" data-astro-cid-wv7whodv> Projects </a>  </li><li data-astro-cid-wv7whodv> <a href="/authors" data-astro-cid-wv7whodv> Authors </a>  </li>  </ul> </nav>
+  </sidebar-inner> <sidebar-toggle data-astro-cid-wv7whodv="true">
+    <button id="theme-toggle" data-icon-button aria-label="Toggle theme"> <light-icon><svg width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M12 7a5 5 0 1 0 0 10a5 5 0 0 0 0-10" /><path fill="currentColor" fill-rule="evenodd" d="M12 1a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V2a1 1 0 0 1 1-1M3.293 3.293a1 1 0 0 1 1.414 0l1.5 1.5a1 1 0 0 1-1.414 1.414l-1.5-1.5a1 1 0 0 1 0-1.414m17.414 0a1 1 0 0 1 0 1.414l-1.5 1.5a1 1 0 1 1-1.414-1.414l1.5-1.5a1 1 0 0 1 1.414 0M1 12a1 1 0 0 1 1-1h1a1 1 0 1 1 0 2H2a1 1 0 0 1-1-1m19 0a1 1 0 0 1 1-1h1a1 1 0 1 1 0 2h-1a1 1 0 0 1-1-1M6.207 17.793a1 1 0 0 1 0 1.414l-1.5 1.5a1 1 0 0 1-1.414-1.414l1.5-1.5a1 1 0 0 1 1.414 0m11.586 0a1 1 0 0 1 1.414 0l1.5 1.5a1 1 0 0 1-1.414 1.414l-1.5-1.5a1 1 0 0 1 0-1.414M12 20a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1" clip-rule="evenodd" /></svg></light-icon> <dark-icon><svg width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M20.958 15.325c.204-.486-.379-.9-.868-.684a7.7 7.7 0 0 1-3.101.648c-4.185 0-7.577-3.324-7.577-7.425a7.3 7.3 0 0 1 1.134-3.91c.284-.448-.057-1.068-.577-.936C5.96 4.041 3 7.613 3 11.862C3 16.909 7.175 21 12.326 21c3.9 0 7.24-2.345 8.632-5.675" /><path fill="currentColor" d="M15.611 3.103c-.53-.354-1.162.278-.809.808l.63.945a2.33 2.33 0 0 1 0 2.588l-.63.945c-.353.53.28 1.162.81.808l.944-.63a2.33 2.33 0 0 1 2.588 0l.945.63c.53.354 1.162-.278.808-.808l-.63-.945a2.33 2.33 0 0 1 0-2.588l.63-.945c.354-.53-.278-1.162-.809-.808l-.944.63a2.33 2.33 0 0 1-2.588 0z" /></svg></dark-icon> </button> 
+    <post-actions data-astro-cid-q4ja3wfd="true">
+  <a href="/blog/planning-docs-and-agent-scope" data-icon-button data-dir="prev" aria-label="Previous post: 기획 문서를 나누고, 에이전트에게 먼저 맡길 일을 정하기" title="기획 문서를 나누고, 에이전트에게 먼저 맡길 일을 정하기" data-astro-cid-q4ja3wfd> <svg width="1em" height="1em" viewBox="0 0 256 256" data-astro-cid-q4ja3wfd="true"><path fill="currentColor" d="M228 128a12 12 0 0 1-12 12H69l51.52 51.51a12 12 0 0 1-17 17l-72-72a12 12 0 0 1 0-17l72-72a12 12 0 0 1 17 17L69 116h147a12 12 0 0 1 12 12" /></svg> </a>
+  <a href="/blog/mobile-widget-constraints" data-icon-button data-dir="next" aria-label="Next post: 대중교통 위젯을 기획하며 알아본 Android·iOS 위젯의 제약" title="대중교통 위젯을 기획하며 알아본 Android·iOS 위젯의 제약" data-astro-cid-q4ja3wfd> <svg width="1em" height="1em" viewBox="0 0 256 256" data-astro-cid-q4ja3wfd="true"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01" /></svg> </a>
+  <button data-icon-button data-scroll-top aria-label="Scroll to top" data-astro-cid-p774adf7> <svg width="1em" height="1em" viewBox="0 0 256 256" data-astro-cid-p774adf7="true"><path fill="currentColor" d="M208.49 120.49a12 12 0 0 1-17 0L140 69v147a12 12 0 0 1-24 0V69l-51.51 51.49a12 12 0 0 1-17-17l72-72a12 12 0 0 1 17 0l72 72a12 12 0 0 1 0 17" /></svg> </button> 
+</post-actions>
+  </sidebar-toggle> </aside>
+        </page-nav>
+        <page-toc data-astro-cid-ju4pidww="true"><nav aria-label="Table of contents" data-astro-cid-p33bl5ka> <toc-title aria-hidden="true" data-astro-cid-p33bl5ka="true"><span data-astro-cid-p33bl5ka>같은 공공데이터로 만드는 대중교통 위젯, 차별점은 위젯 경험에서 찾기로 했다</span></toc-title> <label data-bar data-astro-cid-p33bl5ka> <input type="checkbox" aria-label="Toggle table of contents" data-astro-cid-p33bl5ka> <svg viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-p33bl5ka> <circle cx="8" cy="8" r="6.5" data-astro-cid-p33bl5ka></circle> <circle cx="8" cy="8" r="6.5" transform="rotate(-90 8 8)" data-astro-cid-p33bl5ka></circle> </svg> <toc-current data-astro-cid-p33bl5ka="true">같은 공공데이터로 만드는 대중교통 위젯, 차별점은 위젯 경험에서 찾기로 했다</toc-current> <svg width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-p33bl5ka="true"><path fill="currentColor" d="m12.37 15.835l6.43-6.63C19.201 8.79 18.958 8 18.43 8H5.57c-.528 0-.771.79-.37 1.205l6.43 6.63c.213.22.527.22.74 0" /></svg> </label> <ul data-bar data-astro-cid-p33bl5ka> <li data-depth="3" data-astro-cid-p33bl5ka> <a href="#네이버-지도-위젯을-직접-써-보니" data-astro-cid-p33bl5ka>네이버 지도 위젯을 직접 써 보니</a> </li><li data-depth="3" data-astro-cid-p33bl5ka> <a href="#출퇴근-전환과-귀가-전환" data-astro-cid-p33bl5ka>출퇴근 전환과 귀가 전환</a> </li><li data-depth="3" data-astro-cid-p33bl5ka> <a href="#길찾기-엔진은-언제-필요할까" data-astro-cid-p33bl5ka>길찾기 엔진은 언제 필요할까</a> </li><li data-depth="3" data-astro-cid-p33bl5ka> <a href="#대중교통-경유지" data-astro-cid-p33bl5ka>대중교통 경유지</a> </li> </ul> </nav> </page-toc>
+      </page-header>
+      <page-content data-astro-cid-ju4pidww="true">
+        <main data-astro-cid-ju4pidww>
+  
+  
+  <button data-icon-button data-scroll-top data-floating="true" aria-label="Scroll to top" data-astro-cid-p774adf7> <svg width="1em" height="1em" viewBox="0 0 256 256" data-astro-cid-p774adf7="true"><path fill="currentColor" d="M208.49 120.49a12 12 0 0 1-17 0L140 69v147a12 12 0 0 1-24 0V69l-51.51 51.49a12 12 0 0 1-17-17l72-72a12 12 0 0 1 17 0l72 72a12 12 0 0 1 0 17" /></svg> </button> 
+  <article data-url="/blog/transit-widget-planning" data-title="같은 공공데이터로 만드는 대중교통 위젯, 차별점은 위젯 경험에서 찾기로 했다 | AwesomeMinsik" data-astro-cid-vvdrgdaw> <header data-astro-cid-vvdrgdaw> <h1 data-astro-cid-vvdrgdaw>같은 공공데이터로 만드는 대중교통 위젯, 차별점은 위젯 경험에서 찾기로 했다</h1> <post-meta data-astro-cid-vvdrgdaw="true">
+            <post-authors data-astro-cid-vvdrgdaw="true">
+                <author-avatars data-astro-cid-vvdrgdaw="true">
+                  <img src="https://github.com/AwesomeMinsik.png" alt="AwesomeMinsik" width="18" height="18" data-astro-cid-vvdrgdaw>
+                </author-avatars>
+                <author-names data-astro-cid-vvdrgdaw="true">
+                  <a href="/authors/awesomeminsik" data-astro-cid-vvdrgdaw>AwesomeMinsik</a>
+                </author-names>
+              </post-authors>
+            <time datetime="2026-11-17T00:00:00.000Z" data-astro-cid-vvdrgdaw>2026년 11월 17일</time>
+            <post-category data-astro-cid-vvdrgdaw="true">
+                <a href="/categories/thoughts" data-astro-cid-vvdrgdaw>생각</a>
+              </post-category>
+            <post-tags data-astro-cid-vvdrgdaw="true">
+                <a href="/tags/대중교통" data-astro-cid-vvdrgdaw>#대중교통</a><a href="/tags/위젯" data-astro-cid-vvdrgdaw>#위젯</a><a href="/tags/기획" data-astro-cid-vvdrgdaw>#기획</a><a href="/tags/ux" data-astro-cid-vvdrgdaw>#ux</a>
+              </post-tags>
+          </post-meta>  </header>  <prose-content data-astro-cid-vvdrgdaw="true">
+          <p>기존 버스 시간표와 지하철 노선도 앱이 불편해서, 대한민국 버스·지하철 실시간 정보 공공데이터 API를 내 서버에 저장해 내 앱에서 쓰려고 했다. 사용자 입장에서 필요한 정보는 버스·지하철 노선 정보와 시간표, 그리고 정류장별 실시간 예상 도착 시간이었다.</p>
+<p>그런데 API를 알아보던 중, 만들려던 기능이 이미 네이버 지도 위젯에 정확히 있다는 걸 알게 됐다. 그래도 기획을 이어 가기로 했다. 계속 빌드업을 하다 보면 기획·설계 부분에서 차별점을 찾을 수 있을 것 같았다. 네이버 지도를 경쟁 상대로 본다기보다는, 보다 의미 있는 개발을 하기 위한 차별점 탐색의 일부였다.</p>
+<p>같은 데이터(공공 API)를 쓴다면 기존 앱과 콘텐츠로는 차이를 만들기 어렵다. 그래서 차별성을 주기 위한 나름의 방식으로 <strong>위젯 사용자 경험을 고도화하는 쪽</strong>을 선택했다.</p>
+<hr>
+<h3 id="네이버-지도-위젯을-직접-써-보니">네이버 지도 위젯을 직접 써 보니<a data-heading-anchor="" href="#네이버-지도-위젯을-직접-써-보니" aria-label="Link to this section" tabindex="-1"></a></h3>
+<p>처음에는 위젯 하나에 실시간 정보를 하나만 볼 수 있다고 적었는데, 다시 써 보니 그렇지 않았다. 다시 써 보고 남은 불편점은 두 가지였다.</p>
+<ul>
+<li>기본 크기는 2x4이고 4x4도 지원하지만, 4x4에서도 노선이 최대 3개까지만 보인다. 정보 표시 방식도 조금 더 편하게 바꿀 여지가 보였다.</li>
+<li>노선 추가·변경 기능은 결국 찾았다. 하지만 개인적으로 “이 위젯에 어떤 기능이 있는지 봐야겠다”라고 스스로 생각하지 않으면 찾기 힘들었다.</li>
+</ul>
+<p>이 두 가지를 기준으로 내 위젯이 할 일을 정리하면 이렇다.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>네이버 지도 위젯 (직접 써 본 것)</th>
+<th>내 위젯 (계획)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>노선 수</td>
+<td>4x4에서도 최대 3개</td>
+<td>위젯 하나에 최대 4개, 추후 확장</td>
+</tr>
+<tr>
+<td>크기</td>
+<td>기본 2x4, 4x4까지</td>
+<td>2x2, 2x4, 4x4, 6x4. 태블릿용 더 큰 크기도 계획</td>
+</tr>
+<tr>
+<td>노선 편집</td>
+<td>기능은 있지만 찾기 힘들었음</td>
+<td>앱에서 등록한 노선이 위젯을 만들 때 추가되고, 위젯에서도 변경·추가·수정을 편하게</td>
+</tr>
+</tbody>
+</table>
+<p>여기에 위젯 하나에 페이지를 여러 개 두고 위아래로 스와이프해서 넘기는 기능도 넣으려고 한다. 좌우 스와이프는 홈 화면에서 앱을 찾을 때 쓰는 동작이라 오히려 방해될 것 같았다.</p>
+<p>처음엔 이게 가능한지부터 알아봐야 했는데, 직접 찾아보고 다른 세션에서도 조사해 보니 Android와 iOS의 위젯 기능이 달랐고 특히 iOS가 제한적이었다. 그래서 Android는 위젯 안에 페이지를 만들고, iOS는 기본 위젯 기능으로 여러 위젯을 하나의 박스처럼 묶어 위아래로 넘겨 쓰는 느낌으로 가기로 했다. 두 플랫폼의 위젯 제약은 별도의 개발 기록 글에서 따로 정리한다.</p>
+<p>나중에는 앱에서 위젯과 동기화된 화면을 사용자가 커스텀할 수 있게 할 생각이다.</p>
+<hr>
+<h3 id="출퇴근-전환과-귀가-전환">출퇴근 전환과 귀가 전환<a data-heading-anchor="" href="#출퇴근-전환과-귀가-전환" aria-label="Link to this section" tabindex="-1"></a></h3>
+<p>출퇴근 시간대를 설정하거나 일정 시간이 지나면, 위젯 안내가 출근 경로에서 퇴근 경로로 자동으로 바뀌는 기능도 나름 괜찮은 아이디어라고 생각했다.</p>
+<p>여기에 아이디어를 하나 더 붙였다. 출발지가 미리 등록한 집이고 특정 목적지까지 노선을 추가했다면, 목적지에 도달한 시점에 안내를 끝내고 다시 집으로 돌아가는 경로로 전환해서 보여 주는 것이다.</p>
+<p>처음에는 반복 경로와 일회성 경로를 나눠서 생각했다. 회사·집처럼 반복되는 경로는 오래 타다 보면 탑승 정류장 위치와 노선이 이미 정해져 있으니, 전환할 필요 없이 숏컷으로 실시간 도착 정보만 있으면 된다고 봤다. 여기서 숏컷은 기존 기획에 있던 버스 정류장과 지하철역의 실시간 도착 정보·시간표를 줄여 부른 말이다. 반대로 새로 가는 곳이나 여행처럼 반복되지 않는 방문은 집으로 다시 돌아가야 하니, 목적지에 도착하면 집이 목적지가 되도록 자동으로 전환해 줘야 한다고 생각했다.</p>
+<p>그런데 출퇴근 같은 반복 경로도 전환이 필요할 수 있다는 생각이 들었다. 숏컷을 여러 개 등록하는 것보다 그냥 전환으로 하면 되기 때문이다. 애초에 일회성 경로가 전환된다면 반복 경로도 되는 게 낫다고 보고, 둘 다 전환 방식으로 가기로 했다.</p>
+<p>이렇게 하면 모든 경로가 “가는 길·오는 길” 한 쌍이 되고, 경로마다 달라지는 건 언제 전환하느냐뿐이다. 조사하면서 정리해 보니 예상한 대로의 구조가 나왔다.</p>
+<p><img alt="반복 경로는 정해진 시각에 출근 경로에서 퇴근 경로로, 일회성 경로는 목적지에 도착하면 집으로 돌아오는 길로 전환되는 흐름" loading="lazy" decoding="async" width="682" height="306" src="/_astro/route-switch.C-OmOb7s_Z23YDTE.svg" srcset=""></p>
+<hr>
+<h3 id="길찾기-엔진은-언제-필요할까">길찾기 엔진은 언제 필요할까<a data-heading-anchor="" href="#길찾기-엔진은-언제-필요할까" aria-label="Link to this section" tabindex="-1"></a></h3>
+<p>전환을 하나로 정리하고 나서, 조사한 내용으로는 길찾기 엔진이 일회성 경로에서만 필요하다고 정리됐다. 그런데 기획 정리 문서를 다시 보니 버스 정류장은 방향마다 번호가 달랐다. 돌아오는 길은 단순히 정류장 순번만 뒤집는 게 아니라 새 경로를 만드는 느낌이었다. 그렇다면 길찾기 엔진이 정말 일회성 경로에서만 필요한 건지 먼저 스스로 따져 보고, 그 생각을 검증하려고 다시 조사했다.</p>
+<p>조사한 결과를 보고 정리해 보니 길찾기 엔진에 대한 내 이해가 부족했다. 돌아오는 길이 새 경로라고 해서 항상 길찾기 엔진이 필요한 건 아니었다.</p>
+<table>
+<thead>
+<tr>
+<th>경로</th>
+<th>길찾기 엔진</th>
+<th>이유</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>반복 경로</td>
+<td>필요 없음</td>
+<td>반복해서 이용하면 경로보다 자기가 타야 하는 버스·지하철 노선이 정해져 있다. 그래서 탑승할 수단의 해당 정류장 도착 시간만 보여 주면 된다</td>
+</tr>
+<tr>
+<td>일회성 경로</td>
+<td>필요</td>
+<td>처음 가는 곳이라 어떤 경로가 효율적인지 모른다</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h3 id="대중교통-경유지">대중교통 경유지<a data-heading-anchor="" href="#대중교통-경유지" aria-label="Link to this section" tabindex="-1"></a></h3>
+<p>나중에는 대중교통 경유지 기능도 만들 생각이다. 네이버 지도는 경유지에 사용자가 얼마나 머무를지 예측할 수 없어서 대중교통 경유지 기능 자체를 제공하지 않는 것으로 보인다. 직접 추론해 보고 웹 조사를 해서 내린 판단이고, 정확한 출처는 확인하지 못했다.</p>
+<p>그래도 기능 자체는 제공해야 한다고 본다. 경유지 체류 시간을 포함하지 않는 것을 기본으로 하고, 부가 기능으로 경유지에 몇 시간 머무를지 타임스탬프를 위아래로 스와이프해서 설정하게 할 생각이다. 경유지에 도착한 뒤 몇 분 머무를지 사용자가 추가할 수도 있다.</p>
+<p>체류 시간 없이 경유지를 추가하면 최종 목적지까지 바로 가는 최적 노선을 먼저 보여 주고, 경유지에 도착하면 출발지 → 경유지 구간을 지우고 경유지 → 최종 목적지 경로를 다시 탐색한다. 이 기능은 위젯에도 넣을 예정이다.</p>
+<hr>
+<p>이 앱은 단독 앱이지만, 시작은 기존 대중교통 정보 위젯의 불편함을 개선한 위젯 하나를 위한 앱으로 한다. 나중에는 위젯이 부가 기능인 메인 앱으로 확장할 생각이다.</p>
+<p>목표는 출시와 학습 둘 다다. 출시를 목표로 하면 개발하는 동안 배우게 되니 지향점이 같다고 본다.</p>
+<p>범위는 전국이고, 나중에 일본 쪽 확장도 계획하고 있다. 지금까지 나눈 내용을 바탕으로 기획 세션을 따로 열어 더 연구할 생각이다.</p>
+
+        </prose-content> </article></main>
+        <page-footer data-astro-cid-ju4pidww="true"><footer data-astro-cid-jo6i4kqk> <p data-astro-cid-jo6i4kqk>
+&copy; 2026 AwesomeMinsik </p> <ul data-astro-cid-o2gh7vpa> <li data-astro-cid-o2gh7vpa> <a href="https://github.com/AwesomeMinsik" data-icon-button target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub" data-astro-cid-o2gh7vpa> <svg width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-o2gh7vpa="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" /></svg> </a> </li><li data-astro-cid-o2gh7vpa> <a href="/rss.xml" data-icon-button target="_blank" rel="noopener noreferrer" aria-label="RSS" title="RSS" data-astro-cid-o2gh7vpa> <svg width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-o2gh7vpa="true"><path fill="currentColor" fill-rule="evenodd" d="M3 10c0-3.771 0-5.657 1.172-6.828S7.229 2 11 2h2c3.771 0 5.657 0 6.828 1.172S21 6.229 21 10v4c0 3.771 0 5.657-1.172 6.828S16.771 22 13 22h-2c-3.771 0-5.657 0-6.828-1.172S3 17.771 3 14zm3 2c0-1.414 0-2.121.44-2.56C6.878 9 7.585 9 9 9h6c1.414 0 2.121 0 2.56.44c.44.439.44 1.146.44 2.56v4c0 1.414 0 2.121-.44 2.56c-.439.44-1.146.44-2.56.44H9c-1.414 0-2.121 0-2.56-.44C6 18.122 6 17.415 6 16zm1-6.75a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5z" clip-rule="evenodd" /></svg> </a> </li> </ul> </footer></page-footer>
+      </page-content>
+    </page-grid> </body> </html>
